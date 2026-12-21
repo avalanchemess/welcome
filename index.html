@@ -373,6 +373,88 @@ footer::before{content:"";display:block;height:10px;margin:-26px 0 20px;backgrou
 .kicker,.crest span,.hero h1 small,.motto{text-shadow:0 1px 8px rgba(0,0,0,.45)}
 .tgrid .tile:last-child{grid-column:1 / -1;aspect-ratio:auto;min-height:150px}
 @media (min-width:880px){.tgrid .tile:last-child{grid-column:auto;aspect-ratio:16/10}.tgrid .tile.wide{grid-column:span 3;aspect-ratio:auto;min-height:220px}}
+
+/* =====================================================================
+   Style C: home screen, welcome versions, map and the most important tile
+   ===================================================================== */
+/* Welcome A: photo on top, text on a warm panel below */
+[data-hero="a"] .hero{display:block;min-height:0;padding:0;background:#FFF8EE;color:var(--ink)}
+[data-hero="a"] .hero::after{display:none}
+[data-hero="a"] .hero > .hero-photo{position:relative;display:block;height:44svh;min-height:260px;border-radius:0 0 30px 30px;animation:none;transform:none;box-shadow:0 18px 30px -24px rgba(0,0,0,.6)}
+[data-hero="a"] #snow{height:44svh;min-height:260px}
+[data-hero="a"] .hero .wrap{padding:0 0 26px}
+[data-hero="a"] .crest{margin:-38px 0 12px;align-items:flex-end}
+[data-hero="a"] .crest img{width:76px;height:76px;box-shadow:0 8px 18px -8px rgba(0,0,0,.5)}
+[data-hero="a"] .crest span{color:var(--mute);text-shadow:none;padding-bottom:4px}
+[data-hero="a"] .crest b{color:var(--blue)}
+[data-hero="a"] .kicker{color:#3A4A55;text-shadow:none}
+[data-hero="a"] .hero h1{color:var(--blue);text-shadow:none;font-size:clamp(50px,13vw,96px)}
+[data-hero="a"] .hero h1 small{color:var(--chili);text-shadow:none}
+[data-hero="a"] .motto{text-shadow:none}
+[data-hero="a"] .motto b{color:var(--berry)}
+[data-hero="a"] .motto span{color:var(--mute)}
+@media (min-width:880px){
+  [data-hero="a"] .hero{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;min-height:78vh;padding-top:58px}
+  [data-hero="a"] .hero > .hero-photo{height:100%;min-height:0;border-radius:0 40px 40px 0;grid-row:1}
+  [data-hero="a"] #snow{width:54%;height:100%}
+  [data-hero="a"] .hero .wrap{width:auto;margin:0;padding:40px 48px}
+  [data-hero="a"] .crest{margin:0 0 16px}
+}
+/* Welcome B: full photo, text on a frosted panel */
+[data-hero="b"] .hero .wrap > *{position:relative}
+[data-hero="b"] .hero .wrap::before{content:"";position:absolute;left:-12px;right:-12px;top:-18px;bottom:clamp(24px,6vh,64px);border-radius:26px;background:rgba(10,26,60,.58);-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+[data-hero="b"] .hero::after{background:linear-gradient(180deg,rgba(15,42,92,.45),rgba(15,42,92,0) 30%)}
+@media (min-width:880px){[data-hero="b"] .hero .wrap{max-width:640px;margin-left:max(16px,calc((100% - 1100px)/2))}}
+/* Welcome C: no photo, colour and drawn mountains */
+[data-hero="c"] .hero > .hero-photo{display:none}
+[data-hero="c"] .hero{background:linear-gradient(165deg,#1B3F95 0%,#0E7C9B 55%,#14A3A3 80%,#F2B441 130%)}
+[data-hero="c"] .hero::after{display:none}
+[data-hero="c"] .hero .hero-art{display:block}
+.hero-art{display:none;position:absolute;left:0;right:0;bottom:0;height:46%}
+.hero-art svg{position:absolute;inset:0;width:100%;height:100%}
+[data-hero="c"] .hero .wrap{padding-bottom:clamp(150px,30vh,280px)}
+[data-hero="c"] .hero h1 small{color:#FFD27A}
+
+/* Home: the two big tiles */
+.must{display:grid;gap:12px;margin-bottom:14px}
+.big-tile{position:relative;display:block;width:100%;padding:18px 18px 16px;border:0;border-radius:24px;text-align:left;color:#fff;overflow:hidden;box-shadow:0 18px 32px -22px rgba(0,0,0,.6);transition:transform .2s var(--ease)}
+.big-tile:active{transform:scale(.98)}
+.big-tile .flag{display:inline-flex;align-items:center;gap:6px;padding:3px 11px;border-radius:12px;background:#fff;color:var(--chili);font-size:12.5px;font-weight:800}
+.big-tile .flag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--chili);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.big-tile h3{margin-top:8px;font-size:clamp(23px,5.6vw,30px);line-height:1.12}
+.big-tile .sub{display:block;margin-top:4px;font-size:14.5px;color:rgba(255,255,255,.9)}
+.rules-tile{background:linear-gradient(135deg,#D9483B,#F29F05)}
+.rules-tile .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.rules-tile .chips span{padding:5px 11px;border-radius:12px;background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);font-size:13.5px;font-weight:600}
+.rules-tile .chips b{font-size:15px}
+.rules-tile .go-arrow,.map-tile .go-arrow{position:absolute;right:16px;top:16px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.22)}
+.rules-tile .go-arrow svg,.map-tile .go-arrow svg{width:20px;height:20px}
+.map-tile{padding:0;background:#F4F8FA;color:var(--ink);min-height:250px}
+.map-tile .mini{position:absolute;inset:0}
+.map-tile .mini svg{width:100%;height:100%}
+.map-tile .lab{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;color:#fff;background:linear-gradient(180deg,transparent,rgba(14,110,140,.92) 55%)}
+.map-tile .lab h3{margin:0}
+.map-tile .go-arrow{background:var(--teal);color:#fff}
+@media (min-width:880px){.must{grid-template-columns:1fr 1fr}.map-tile{min-height:280px}}
+.stay .sec-head .flag{display:inline-block;margin-bottom:8px;padding:4px 12px;border-radius:12px;background:var(--chili);color:#fff;font-size:13px;font-weight:800}
+.mapsec{background:linear-gradient(180deg,#E5F6F6,#F7F9FC 70%)}
+.mapsec h2{color:#0A5E66}
+.mapsec .mapgrid{margin-top:0}
+[data-layout="tiles"] main > section.tiles.on{padding-top:22px}
+[data-hero="a"] .crest{flex-direction:column;align-items:flex-start;gap:8px}
+[data-hero="a"] .crest span{padding:0}
+@media (min-width:880px){[data-hero="a"] .crest{flex-direction:row;align-items:center}}
+.map-tile .lab{top:0;bottom:auto;padding:16px 64px 40px 18px;background:linear-gradient(180deg,rgba(14,110,140,.95) 30%,rgba(14,110,140,0))}
+.map-tile .lab .sub{display:block}
+.hero-art{height:38%}
+
+.tgrid .tile:last-child{grid-column:auto;aspect-ratio:1/1.05;min-height:0}
+@media (min-width:880px){.tgrid .tile:last-child{aspect-ratio:16/10}}
+@media (min-width:880px){
+  [data-hero="a"] .top{background:linear-gradient(90deg,#0F2A5C,#1B3F95 55%,#0E6E8C)}
+  .tgrid .tile:last-child{grid-column:span 3;aspect-ratio:auto;min-height:170px}
+}
 </style>
 </head>
 <body data-layout="tiles">
@@ -383,6 +465,7 @@ footer::before{content:"";display:block;height:10px;margin:-26px 0 20px;backgrou
 <script>
 var MESS = {
   layout: "tiles",
+  welcome: "a",              // welcome screen: "a" photo above the text, "b" text on a frosted panel, "c" no photo
   checkIn: "12:00", checkOut: "10:00",
   breakfast: "07:30 to 09:00", lunch: "13:00 to 14:00", dinner: "20:00 to 21:30",
   havaldarName: "", havaldarPhone: "", receptionPhone: "",
@@ -403,6 +486,7 @@ var MESS = {
 <main>
 <section class="hero" id="home" data-g="home">
   <img class="hero-photo" src="images/sissu.jpg" alt="Snow along the Chandra river at Sissu" fetchpriority="high">
+  <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 1440 330" preserveAspectRatio="xMidYMax slice"><path d="M0 190 120 110l70 40 110-110 90 80 80-50 130 120 90-60 120 90 110-120 90 60 120-90 120 110 90-40v270H0z" fill="#fff" opacity=".22"/><path d="M0 250 90 200l80 30 120-90 100 80 90-40 140 100 100-70 140 80 110-60 110 50 110-70 120 60 130-40v150H0z" fill="#fff" opacity=".4"/><path d="M0 296c180-26 360-30 540-12s360 26 540 6 270-26 360-18v58H0z" fill="#FFF8EE"/></svg></div>
   <canvas id="snow" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="crest"><img src="images/logo.png" alt=""><span><b>DGRE RDC Manali</b>Defence Research and Development Organisation</span></div>
@@ -417,6 +501,10 @@ var MESS = {
     <div class="welcome-strip">
       <button class="strip-msg" data-open="messages"><img src="images/director.jpg" alt="">Director's message</button>
       <button class="strip-msg" data-open="messages"><img src="images/oic.jpg" alt="">OIC's message</button>
+    </div>
+    <div class="must">
+      <button class="big-tile rules-tile" type="button" data-open="stay"><span class="flag">Most important</span><span class="go-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span><h3>Timings and Mess Rules</h3><span class="sub">Please read before you settle in</span><span class="chips" id="must-chips"></span></button>
+      <button class="big-tile map-tile" type="button" data-open="map"><span class="mini" id="mini-map"></span><span class="go-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span><span class="lab"><h3>Map of the valley</h3><span class="sub">You are at Bahang. Solang, Atal Tunnel, Sissu and more</span></span></button>
     </div>
     <div class="tgrid" id="tgrid"></div>
   </div>
@@ -449,7 +537,7 @@ var MESS = {
 
 <section id="explore" data-g="explore">
   <div class="wrap">
-    <div class="sec-head"><h2>Explore the valley</h2><p class="lead">The mess sits at Bahang, on the road between Manali town and Solang Valley. Everything below is a short drive away; tap a place to see it on the map.</p></div>
+    <div class="sec-head"><h2>Explore the valley</h2><p class="lead">The mess sits at Bahang, on the road between Manali town and Solang Valley. Everything below is a short drive away; tap a place to see it on the map.</p><a class="btn" href="#map" data-open="map" style="margin-top:6px">Open the map</a></div>
     <div class="facts">
       <div class="fact"><b>2,050 m</b><span>height of Manali town</span></div>
       <div class="fact"><b>3 km</b><span>Bahang to Mall Road</span></div>
@@ -457,6 +545,12 @@ var MESS = {
       <div class="fact"><b>About 50 km</b><span>to Bhuntar airport</span></div>
     </div>
     <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="mapsec" id="map" data-g="map">
+  <div class="wrap">
+    <div class="sec-head"><h2>Map of the valley</h2><p class="lead">The mess is at Bahang, on the road from Manali town to Solang Valley. Tap any place on the map to read about it.</p></div>
     <div class="mapgrid">
       <div class="mapbox"><svg id="valley" viewBox="0 0 600 760" role="group" aria-label="Hand-drawn map of the Manali valley, not to scale">
           <defs>
@@ -510,7 +604,7 @@ var MESS = {
 
 <section class="stay" id="stay" data-g="stay">
   <div class="wrap">
-    <div class="sec-head"><h2>Your stay</h2><p class="lead">You are staying in an Officers' Mess, the home of the officers of this establishment, and not in a hotel. A few customs keep it a pleasant place for everyone.</p></div>
+    <div class="sec-head"><span class="flag">Most important</span><h2>Timings and Mess Rules</h2><p class="lead">You are staying in an Officers' Mess, the home of the officers of this establishment, and not in a hotel. A few customs keep it a pleasant place for everyone.</p></div>
     <div class="times">
       <div class="time"><small>Check-in</small><b id="t-in"></b><span>from noon</span></div>
       <div class="time"><small>Check-out</small><b id="t-out"></b><span>on the day you leave</span></div>
@@ -603,6 +697,7 @@ var MESS = {
   var CALM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var L = (/[?&]layout=(\w+)/.exec(location.search) || [])[1] || M.layout || 'tabs';
   body.setAttribute('data-layout', L);
+  body.setAttribute('data-hero', (/[?&]hero=(\w)/.exec(location.search) || [])[1] || M.welcome || 'a');
   function put(id, t) { var e = $(id); if (e) e.textContent = t || ''; }
   function tel(n) { return 'tel:' + String(n || '').replace(/[^\d+]/g, ''); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -699,7 +794,7 @@ var MESS = {
   $('cards').innerHTML = PLACES.filter(function (p) { return !p.here; }).map(function (p) {
     return '<button class="pcard" type="button" data-id="' + p.id + '" data-g="' + p.g + '"><div class="scene" data-scene="' + p.id + '"></div><i>' + esc(p.kind) + '</i><div class="cap"><b>' + esc(p.name) + '</b><span>' + esc(p.dist) + (p.alt ? ', ' + esc(p.alt) : '') + '</span></div></button>';
   }).join('');
-  $('cards').addEventListener('click', function (e) { var c = e.target.closest('.pcard'); if (c) { showPlace(c.getAttribute('data-id'), true); $('place').scrollIntoView({ behavior: CALM ? 'auto' : 'smooth', block: 'center' }); } });
+  $('cards').addEventListener('click', function (e) { var c = e.target.closest('.pcard'); if (!c) return; if (L === 'tiles') open('map', true); showPlace(c.getAttribute('data-id'), true); $('place').scrollIntoView({ behavior: CALM ? 'auto' : 'smooth', block: 'center' }); });
   function showPlace(id, user) {
     var p = PLACES.filter(function (x) { return x.id === id; })[0]; if (!p) return;
     var box = $('place');
@@ -774,15 +869,15 @@ var MESS = {
     dining: '<path d="M6 3v8M9 3v8M6 7h3M7.500 11v10M17 3c-2 1-3 4-3 7h3v11"/>',
     quiz: '<path d="M12 2v20M3.300 7l17.400 10M3.300 17l17.400-10"/>',
     dgre: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.500v.5"/>',
-    messages: '<path d="M4 5h16v11H9l-5 4z"/>', go: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>', contact: '<path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/>'
+    messages: '<path d="M4 5h16v11H9l-5 4z"/>', map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/>', go: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>', contact: '<path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/>'
   };
   function icon(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + ICON[k] + '</svg>'; }
   var GROUPS = {
     tabs:  [['home', 'Welcome', ['home', 'messages']], ['explore', 'Explore', ['explore']], ['stay', 'Stay', ['stay']], ['dining', 'Dining', ['dining']], ['quiz', 'Snow', ['quiz', 'go']], ['dgre', 'DGRE', ['about', 'contact']]],
-    tiles: [['home', 'Home', ['home', 'tiles']], ['messages', 'Welcome messages', ['messages']], ['explore', 'Explore Manali', ['explore']], ['stay', 'Your stay', ['stay']], ['dining', 'Dining', ['dining']], ['quiz', 'Snow quiz', ['quiz']], ['go', 'Before you go', ['go']], ['dgre', 'DGRE and contacts', ['about', 'contact']]],
+    tiles: [['home', 'Home', ['home', 'tiles']], ['messages', 'Welcome messages', ['messages']], ['stay', 'Timings and Mess Rules', ['stay']], ['map', 'Map of the valley', ['map']], ['explore', 'Explore Manali', ['explore']], ['dining', 'Dining', ['dining']], ['quiz', 'Snow quiz', ['quiz']], ['go', 'Before you go', ['go']], ['dgre', 'DGRE and contacts', ['about', 'contact']]],
     story: [['messages', 'Welcome', []], ['explore', 'Explore', []], ['stay', 'Stay', []], ['dining', 'Dining', []], ['quiz', 'Snow quiz', []], ['about', 'DGRE', []], ['contact', 'Contacts', []]]
   };
-  var TILE_INFO = { explore: ['solang', '12 places, map and tips'], stay: ['mess', 'Timings and mess customs'], dining: ['dining', 'Meals and extras'], quiz: ['hadimba', 'Eight quick questions'], go: ['koksar', 'Packing list and road advice'], dgre: ['dgre', 'About us and phone numbers'] };
+  var TILE_INFO = { explore: ['solang', 'Places to see, with photos'], dining: ['dining', 'Meals and extras'], quiz: ['hadimba', 'Eight quick questions'], go: ['koksar', 'Packing list and road advice'], dgre: ['dgre', 'About us and phone numbers'] };
   var groups = GROUPS[L] || GROUPS.tabs, nav = $('navlinks');
   function open(name, fromUser) {
     var g = groups.filter(function (x) { return x[0] === name; })[0] || groups[0];
@@ -805,12 +900,18 @@ var MESS = {
       $('tabbar').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) open(b.getAttribute('data-tab'), true); });
     }
     if (L === 'tiles') {
+      $('must-chips').innerHTML = '<span>Check-in <b>' + esc(M.checkIn) + '</b></span><span>Check-out <b>' + esc(M.checkOut) + '</b></span><span>Breakfast <b>' + esc(String(M.breakfast).split(' ')[0]) + '</b></span><span>Dinner <b>' + esc(String(M.dinner).split(' ')[0]) + '</b></span>';
+      var mini = $('valley').cloneNode(true); mini.removeAttribute('id'); mini.setAttribute('viewBox', '150 330 350 260'); mini.setAttribute('preserveAspectRatio', 'xMidYMid slice'); mini.setAttribute('aria-hidden', 'true');
+      mini.innerHTML = mini.innerHTML.replace(/id="(\w+)"/g, 'id="$1-mini"').replace(/url\(#(\w+)\)/g, 'url(#$1-mini)');
+      Array.prototype.forEach.call(mini.querySelectorAll('.pin'), function (g) { g.removeAttribute('tabindex'); g.removeAttribute('role'); });
+      $('mini-map').appendChild(mini);
       $('tgrid').innerHTML = groups.filter(function (g) { return TILE_INFO[g[0]]; }).map(function (g, i) {
         var t = TILE_INFO[g[0]];
         return '<button class="tile' + (i === 0 ? ' wide' : '') + '" type="button" data-open="' + g[0] + '"><div class="scene" data-scene="' + t[0] + '"></div><span class="ic">' + icon(g[0]) + '</span><span class="t"><b>' + g[1] + '</b><span>' + t[1] + '</span></span></button>';
       }).join('');
       document.addEventListener('click', function (e) { var t = e.target.closest('[data-open]'); if (t) open(t.getAttribute('data-open'), true); });
       $('back').addEventListener('click', function () { open('home', true); });
+      addEventListener('scroll', function () { $('top').classList.toggle('solid', scrollY > 40); }, { passive: true });
       $('brand').addEventListener('click', function (e) { e.preventDefault(); open('home', true); });
     }
     var start = (location.hash || '').slice(1);
